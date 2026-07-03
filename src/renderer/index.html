@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+<title>SDD Studio</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">SDD Studio</div>
+    <p class="brand-sub" data-i18n="brandSub">Spec-Driven Development scaffolding</p>
+
+    <section class="panel">
+      <h2 data-i18n="projectHeader">Project</h2>
+      <div id="projectPath" class="project-path" data-i18n="noProjectSelected">No project selected</div>
+      <button id="chooseFolderBtn" class="full-width" data-i18n="chooseFolder">Choose Folder…</button>
+      <select id="recentProjects" class="full-width">
+        <option value="" data-i18n="recentProjectsPlaceholder">Recent projects…</option>
+      </select>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="assistantsHeader">AI Assistants</h2>
+      <div id="assistantsList" class="assistants-list"></div>
+      <p class="hint" data-i18n="assistantsHint">Each phase is emitted in the exact command format that assistant expects.</p>
+    </section>
+
+    <button id="generateBtn" class="primary full-width" data-i18n="generateBtn" disabled>Generate Commands</button>
+    <div id="generateResult" class="generate-result"></div>
+  </aside>
+
+  <main class="content">
+    <nav class="tabs">
+      <button data-tab="workflow" data-i18n="tabWorkflow" class="tab active">Workflow</button>
+      <button data-tab="templates" data-i18n="tabTemplates" class="tab">Templates</button>
+    </nav>
+
+    <section id="workflowView" class="view active">
+      <p class="view-intro" data-i18n="workflowIntro">
+        The recommended sequence — each phase separates intention, requirement, technical
+        decision, and execution. Status is best-effort: it reflects files this app generated and
+        artifacts it found on disk, not what happens inside your AI assistant.
+      </p>
+      <ol id="phaseList" class="phase-list"></ol>
+    </section>
+
+    <section id="templatesView" class="view">
+      <div class="templates-layout">
+        <ul id="templateTabs" class="template-tabs"></ul>
+        <div class="editor-pane">
+          <div class="editor-toolbar">
+            <span id="editorTitle" class="editor-title"></span>
+            <span id="editorBadge" class="badge"></span>
+            <div class="spacer"></div>
+            <button id="resetTemplateBtn" data-i18n="resetTemplateBtn">Reset to default</button>
+            <button id="saveTemplateBtn" class="primary" data-i18n="saveTemplateBtn">Save</button>
+          </div>
+          <textarea id="templateEditor" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
